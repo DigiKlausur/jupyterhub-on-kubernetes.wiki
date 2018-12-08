@@ -54,5 +54,7 @@ proxy:
     * https://github.com/jupyterhub/zero-to-jupyterhub-k8s/issues/1033 (restart autohttps pod)
     * https://github.com/jupyterhub/zero-to-jupyterhub-k8s/issues/963
   * Manual restart (the pod name may be different autohttps-.....)
+```
     * kubectl exec autohttps-6cc94589d-8fdxj -c kube-lego reboot -n prod
     * kubectl exec autohttps-6cc94589d-8fdxj -c nginx reboot -n prod
+```
