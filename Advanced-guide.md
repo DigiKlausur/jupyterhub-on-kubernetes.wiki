@@ -49,3 +49,10 @@ proxy:
   * a "user" pool, where user pods run.
   * example: "hub.jupyter.org/node-purpose": "core" and "user"
   * More issue can be found [here](https://github.com/jupyterhub/zero-to-jupyterhub-k8s/issues/717#issuecomment-401638527)
+* Let's encrypt automatic https update
+  * Restart autohttps pod since the automatic https does not work with the current image of kube-lego we are using. For more information see the following issue
+    * https://github.com/jupyterhub/zero-to-jupyterhub-k8s/issues/1033 (restart autohttps pod)
+    * https://github.com/jupyterhub/zero-to-jupyterhub-k8s/issues/963
+  * Manual restart (the pod name may be different autohttps-.....)
+    * kubectl exec autohttps-6cc94589d-8fdxj -c kube-lego reboot -n prod
+    * kubectl exec autohttps-6cc94589d-8fdxj -c nginx reboot -n prod
